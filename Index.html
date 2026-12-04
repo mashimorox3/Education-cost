@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Sổ Học Phí Bờm & Bắp</title>
+  <meta name="theme-color" content="#6d28d9">
+  
+  <!-- Khai báo Manifest cho Android / Chrome -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Khai báo icon & chế độ toàn màn hình cho iOS (nếu dùng trên iPhone/iPad) -->
+  <link rel="apple-touch-icon" href="icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sổ Học Phí">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f8fafc;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <!-- Thay link Web App Google Apps Script của bạn vào thuộc tính src dưới đây -->
+  <iframe 
+    src="https://script.google.com/macros/s/AKfycbwV1nMnc79dXKto76FVWB7WzdsV3w7QFGBGJCM9ee5_zeP9mhOFi8rp7jMBTbA-_NyJ-w/exec" 
+    allow="clipboard-read; clipboard-write"
+  ></iframe>
+
+  <script>
+    // Đăng ký Service Worker để kích hoạt nút Install trên Chrome
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
